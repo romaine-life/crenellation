@@ -3,6 +3,9 @@ const fs = require('fs');
 const crypto = require('crypto');
 const express = require('express');
 const { Pool } = require('pg');
+// supervisor.js runs a copy of this file from the hot-backend directory, so the baked
+// backend's own modules resolve from there.
+const { log, errorText } = require(path.join(process.env.BAKED_BACKEND_DIR || __dirname, 'log'));
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -252,7 +255,7 @@ async function ensureDbReady() {
 }
 
 function dbUnavailable(res, message, error, code) {
-  console.error(`${message}:`, error);
+  log.error(message, { code: error && error.code, error: errorText(error) });
   res.status(503).json({ error: code });
 }
 
@@ -843,7 +846,7 @@ async function requireUser(req, res) {
   try {
     session = await readSession(req);
   } catch (error) {
-    console.error('auth session check failed:', error);
+    log.error('auth session check failed', { error: errorText(error) });
     res.status(error.statusCode || 502).json({ error: 'auth_unavailable' });
     return null;
   }
@@ -999,7 +1002,7 @@ app.get('/api/bgm', async (_req, res) => {
       res.status(200).json({ tracks: bgmCache.tracks });
       return;
     }
-    console.warn(`/api/bgm: could not load playlist (${bgmIndexUrl ? 'index' : 'list'}): ${error.message}`);
+    log.warn('bgm playlist unavailable', { source: bgmIndexUrl ? 'index' : 'list', error: errorText(error, { stack: false }) });
     res.status(200).json({ tracks: [] });
   }
 });
@@ -1038,7 +1041,7 @@ async function withDisplayName(user) {
     const displayName = await dbGetDisplayName(user.email);
     if (displayName) return { ...user, name: displayName };
   } catch (error) {
-    console.warn('display-name lookup failed; using upstream name:', error.message);
+    log.warn('display-name lookup failed; using upstream name', { error: errorText(error, { stack: false }) });
   }
   return user;
 }
@@ -1048,7 +1051,7 @@ app.get('/api/auth/me', async (req, res) => {
     const session = await readSession(req);
     res.status(200).json(await withDisplayName(publicUser(session)));
   } catch (error) {
-    console.error('auth session check failed:', error);
+    log.error('auth session check failed', { error: errorText(error) });
     res.status(502).json({ signed_in: false, error: 'auth_unavailable' });
   }
 });
@@ -1434,7 +1437,7 @@ app.post('/api/auth/sign-out', async (req, res) => {
         return;
       }
     } catch (error) {
-      console.error('auth sign-out failed:', error);
+      log.error('auth sign-out failed', { error: errorText(error) });
       res.status(502).json({ error: 'auth_unavailable' });
       return;
     }
@@ -1870,7 +1873,7 @@ app.use((req, res) => {
 function startServer() {
   const server = app.listen(port, () => {
     const listeningPort = server.address().port;
-    console.log(`chess-tactics listening on :${listeningPort}`);
+    log.info('crenellation listening', { port: listeningPort });
     if (process.connected) process.send({ type: 'listening', port: listeningPort });
   });
 }
@@ -1881,12 +1884,12 @@ function startServer() {
 // startup, and ensureDbReady() retries on the next request.
 pool = buildPool();
 if (pool) {
-  pool.on('error', (error) => console.error('postgres pool error:', error));
+  pool.on('error', (error) => log.error('postgres pool error', { error: errorText(error) }));
   ensureDbReady()
-    .then(() => console.log(`postgres ready (mode=${databaseUrl ? 'connection-string' : 'workload-identity'}); schema migrations applied`))
-    .catch((error) => console.error('postgres init failed; persistence endpoints will return 503 until it recovers:', error))
+    .then(() => log.info('postgres ready; schema migrations applied', { mode: databaseUrl ? 'connection-string' : 'workload-identity' }))
+    .catch((error) => log.error('postgres init failed; persistence endpoints will return 503 until it recovers', { error: errorText(error) }))
     .finally(startServer);
 } else {
-  console.warn('no database configured (set DATABASE_URL, or POSTGRES_HOST/POSTGRES_DATABASE/POSTGRES_USER); persistence endpoints will return 503');
+  log.warn('no database configured; persistence endpoints will return 503', { fix: 'set DATABASE_URL, or POSTGRES_HOST, POSTGRES_DATABASE and POSTGRES_USER' });
   startServer();
 }

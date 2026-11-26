@@ -6,6 +6,7 @@ if (process.argv.includes('--self-test')) {
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
+const { log } = require('./log');
 
 const bakedServer = path.join(__dirname, 'server.js');
 const bakedFrontendDir = process.env.FRONTEND_DIR || path.join(__dirname, '..', 'frontend', 'dist');
@@ -33,6 +34,8 @@ function childEnv() {
     FRONTEND_DIR: bakedFrontendDir,
     STATIC_FRONTEND_DIR: staticFrontendDir,
     NODE_PATH: nodePath,
+    // The hot copy of server.js loads the baked backend's modules (log.js) from here.
+    BAKED_BACKEND_DIR: __dirname,
   };
 }
 
@@ -66,7 +69,7 @@ function startChild() {
       return;
     }
 
-    console.error(`chess-tactics child exited unexpectedly: code=${code} signal=${signal}`);
+    log.error('crenellation child exited unexpectedly', { code, signal });
     setTimeout(startChild, 1000);
   });
 }
