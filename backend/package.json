@@ -12,7 +12,7 @@
   "dependencies": {
     "@azure/identity": "^4.13.1",
     "@azure/storage-blob": "^12.33.0",
-    "@romaine-life/logline": "0.1.4",
+    "@romaine-life/logline": "0.1.6",
     "express": "^5.2.1",
     "pg": "^8.22.0"
   }
