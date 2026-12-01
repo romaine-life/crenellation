@@ -30,11 +30,11 @@ def main():
     entries = [int(line, 16) for line in
                (FRONT / "step-entries.txt").read_text().splitlines() if line.strip()]
 
-    # reviewed_entries.json carries verdicts from reading; an entry judged
+    # reviewed-entries.json carries verdicts from reading; an entry judged
     # incomparable there leaves the outstanding list with its reason on
     # record - 0x140010 is the case: a protection bank probe whose captured
     # result measures the state machine, not the translation
-    rev_path = HERE / "reviewed_entries.json"
+    rev_path = HERE / "reviewed-entries.json"
     reviewed = json.loads(rev_path.read_text()) if rev_path.exists() else {}
     incomparable = sorted(int(k, 16) for k, v in reviewed.items()
                           if isinstance(v, dict)
@@ -82,7 +82,7 @@ def main():
         "neverJudged": sorted(never),
         "midRunOnly": [],
     }
-    (FRONT / "verified.json").write_text(json.dumps(out))
+    (FRONT / "verified.json").write_text(json.dumps(out) + "\n")
     print(f"mapped {out['total']}  captured {len(entries)}  "
           f"verified {len(out['verified'])}  "
           f"outstanding {len(out['outstanding'])}  "

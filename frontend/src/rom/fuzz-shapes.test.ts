@@ -164,7 +164,7 @@ describe('routines under one argument shape per run', () => {
       + `streams; ${pass.size} routines pass, ${fail.size} fail`);
     writeFileSync(join(here, 'fuzz-shapes-result.json'),
       JSON.stringify({ pass: [...pass], fail: [...fail],
-        causes: [...causes.entries()].map(([e, w]) => ({ entry: '0x' + e.toString(16), why: w })) }));
+        causes: [...causes.entries()].map(([e, w]) => ({ entry: '0x' + e.toString(16), why: w })) }) + '\n');
 
     expect(compared).toBeGreaterThan(1000);
     // Not "perfect" - this harness has never been perfect and saying so

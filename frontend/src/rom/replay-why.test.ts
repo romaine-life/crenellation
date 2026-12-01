@@ -87,6 +87,6 @@ describe('why replayed routines differ', () => {
       report.set(c.entry, note);
     }
     writeFileSync(join(here, 'replay-why.json'), JSON.stringify(
-      [...report.entries()].map(([e, why]) => ({ entry: '0x' + e.toString(16), why })), null, 1));
+      [...report.entries()].map(([e, why]) => ({ entry: '0x' + e.toString(16), why })), null, 1) + '\n');
   }, 0);
 });

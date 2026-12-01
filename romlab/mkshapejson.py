@@ -30,7 +30,7 @@ def main():
                 "hash": body[2].strip(),
             })
         streams.append({"shape": shape, "cases": cases})
-    OUT.write_text(json.dumps({"streams": streams}))
+    OUT.write_text(json.dumps({"streams": streams}) + "\n")
     print("shape streams: %d   cases: %d -> %s"
           % (len(streams), sum(len(s["cases"]) for s in streams), OUT))
 

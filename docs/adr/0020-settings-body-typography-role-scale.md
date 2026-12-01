@@ -40,7 +40,7 @@ basis?
 Chosen: **(a)** — settings text maps to the existing scale by role:
 
 | Role | Token | Examples |
-|---|---|---|
+| --- | --- | --- |
 | eyebrow / status | `--ds-text-2xs` | section title, account status |
 | description / caption | `--ds-text-md` | row description (amended — see below) |
 | control value / label | `--ds-text-md` | stepper & slider readouts, row value chip, account name |

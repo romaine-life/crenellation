@@ -45,7 +45,7 @@ columns the row actually renders (no empty/stale columns).**
 ### A. Symmetric side inset
 
 | Property | Rule |
-|---|---|
+| --- | --- |
 | Side padding | one `--ds-space` token, applied **equally** left and right (today `--ds-space-4` = 16px) |
 | Frame border | uniform `row.png` 9-slice (14px), symmetric by construction — separate from the content inset |
 | Per-side ad-hoc px | not allowed — left inset **==** right inset |

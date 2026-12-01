@@ -3,7 +3,7 @@
 A one-row summary of every ADR in this folder. See each record for full context.
 
 | ADR | Decision | Status | Date |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [0001](0001-use-adrs-for-decisions.md) | Use ADRs (MADR) for decisions; contracts become the derived current-state view | accepted | 2026-06-25 |
 | [0002](0002-nine-slice-border-image-for-pixel-art-chrome.md) | Render chrome via 9-slice `border-image` of a source PNG (not live atom composition) | accepted | 2026-06-25 |
 | [0003](0003-single-shared-brand-lockup.md) | One shared brand lockup everywhere; hero treatment only on the main menu | accepted | 2026-06-25 |
@@ -27,7 +27,7 @@ A one-row summary of every ADR in this folder. See each record for full context.
 | [0021](0021-settings-button-label-sizing.md) | Settings ACTION buttons (header + panel pills) share ONE body-tier (sm) label, grouped by role not frame; kept below titles; box hugs the label at a 40px desktop height (not the 44-48px touch floor — mouse game); emphasis via color/fill | accepted | 2026-06-27 |
 | [0022](0022-settings-nav-tabs-typography.md) | Settings rail tabs are a NAVIGATION component (governed apart from action buttons); sized at the content row-title tier (md), never above the rows they lead to; SETTINGS stays lg as the hierarchy top; supersedes the undocumented 1.25rem tab size from #148 | accepted | 2026-06-27 |
 | [0023](0023-app-title-bar-layout-and-controls.md) | App title bars: centered three-section layout + labeled controls on the kit frame (never bare icons; icon+label in-game, text in menus); generalizes ADR-0010 | accepted | 2026-06-27 |
-| [0024](0024-ui-typography-system.md) | UI typography is one tokenized system: --ds-font-* families (Jersey 10 dropped) + the --ds-text-* size scale + weight/tracking tokens, mandatory; raw font literals disallowed; migration is staged screen-by-screen | accepted | 2026-06-27 |
+| [0024](0024-ui-typography-system.md) | UI typography is one tokenized system: `--ds-font-*` families (Jersey 10 dropped) + the `--ds-text-*` size scale + weight/tracking tokens, mandatory; raw font literals disallowed; migration is staged screen-by-screen | accepted | 2026-06-27 |
 | [0025](0025-world-scene-art-anti-story-lore.md) | World/scene/portrait art is governed by the anti-story lore (docs/lore-anti-story.md + lore/historical-anchors + background contracts): residue-not-spectacle, faceless pieces, ordinary life beside an unseen real-historical catastrophe; palette per-image (no forced grade) | accepted | 2026-06-27 |
 | [0026](0026-ui-kit-icon-canvas.md) | UI-kit content icons live on one canonical 64×64 centered canvas with a normalized ~40×40 safe area; the forge pads-to-canvas + asserts dimensions (never ships a bare bbox); ratifies the de-facto box 15 icons honor, supersedes the icons.md canvas geometry | accepted | 2026-06-27 |
 | [0027](0027-icon-optical-keylines.md) | Shape-varied icon sets (the carved main-menu icons) place each glyph by per-shape OPTICAL keyline within ADR-0026's canonical 64×64 canvas — equal optical mass, not equal margins; optical-centering baked into each PNG's padding; one `--menu-icon-size` token on consumption; re-pack not re-forge | accepted | 2026-06-27 |

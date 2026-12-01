@@ -105,7 +105,7 @@ The equivalence half is done, and so is the function half of this one.
 Measured 2026-08-02 in `frontend/src/rom/names.txt`:
 
 | | |
-|---|---|
+| --- | --- |
 | Functions with a name that says what they do | **1,187 of 1,187** |
 | Still named for their address | **0** |
 | Parameters that say what they are | 3,137 of 6,279 |
@@ -203,7 +203,7 @@ each with its own instrument:
   Reach is control evidence only: a `load8(base + i)` citation is a data use
   and argues for dropping, which is how twelve bytes of index table at
   0x1996A stopped being a "function".
-- **`reviewed_entries.json`** — verdicts from reading, with the evidence
+- **`reviewed-entries.json`** — verdicts from reading, with the evidence
   recorded. A `code` verdict becomes an entry (dead code has no callers, so
   no reachability instrument can find it); a `data` verdict retires a
   suspect; `ranges` records region-level judgments (the upper image, the
@@ -307,9 +307,9 @@ black for hours. Ask what is on screen, not only whether memory matched.
   `devctl up crenellation-backend`. Frontend on `devctl up crenellation-frontend`.
   The workstation IP is a hand-added firewall rule (`dev-nelson-laptop`).
 
-# Working in this repo
+## Working in this repo
 
-## Taking screenshots (read this before trying to screenshot the app)
+### Taking screenshots (read this before trying to screenshot the app)
 
 **Do NOT use the in-editor preview/screenshot tool to capture images on this
 machine — its capture step hangs (every grab times out at ~30s, even on a blank
@@ -320,7 +320,7 @@ For the ROM game specifically there is a shorter path: the tests render the
 machine's own framebuffer to PNG via `frontend/src/rom/png.ts`, no browser
 involved.
 
-### How
+#### How
 
 1. Start the dev server **persistently** — through devctl (the dev-servers skill), not a
    backgrounded bash that dies between turns. Plain fallback from `frontend/`:
@@ -331,15 +331,17 @@ involved.
    (system browser, no bundled download), freezes animation for determinism, and **clips
    to a CSS selector** — so you get small, focused, analyzable pixels instead of a
    full-page grab (too many pixels is what breaks image analysis):
-   ```
+
+   ```sh
    npm run shot -- <url> [--select <css>] [--out <path>] [--size <WxH>] [--ready <jsExpr>] [--full]
    ```
+
    Output defaults to `frontend/tmp-shots/shot.png` (gitignored). **Default to showing the
    small PNG inline — never substitute a link + description for the pixels.**
 
 `frontend/scripts/shot.mjs` is the implementation.
 
-## Dev environment gotchas (git worktrees)
+### Dev environment gotchas (git worktrees)
 
 - A worktree's `frontend/node_modules` may be **partial** (missing react /
   typescript / etc.). Run `npm install` in the worktree once, or typecheck with

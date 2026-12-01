@@ -149,7 +149,7 @@ describe('an interrupt taken mid-routine', () => {
     ].join('\n');
     // eslint-disable-next-line no-console
     console.log(note);
-    writeFileSync(join(here, 'irqtransparent.txt'), note);
+    writeFileSync(join(here, 'irqtransparent.txt'), note + '\n');
     expect(checked).toBeGreaterThan(50);
     // Unlike the capture harnesses, this one can be perfect and has to be:
     // a handler that touches nothing cannot change a result, so any

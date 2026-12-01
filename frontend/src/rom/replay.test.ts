@@ -115,7 +115,7 @@ describe('routines replayed with the arguments the game passed', () => {
     );
     writeFileSync(
       join(here, 'replay-result.json'),
-      JSON.stringify({ pass: passing, fail: [...bad.keys()] }),
+      JSON.stringify({ pass: passing, fail: [...bad.keys()] }) + '\n',
     );
 
     expect(cases.length).toBeGreaterThan(500);

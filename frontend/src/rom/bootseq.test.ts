@@ -183,11 +183,11 @@ describe('the boot instruction sequence against the chip', () => {
     }
     // eslint-disable-next-line no-console
     console.log(notes.join('\n'));
-    writeFileSync(join(here, 'bootseq.txt'), notes.join('\n'));
+    writeFileSync(join(here, 'bootseq.txt'), notes.join('\n') + '\n');
     // the port's own mask history, complete - nothing samples it
     writeFileSync(join(here, 'portmask.json'), JSON.stringify({
       alignOffset: start >= 0 ? start - anchorAt : null,
       changes: portMask.map((e) => ({ at: e.at, pc: '0x' + e.pc.toString(16), mask: e.mask })),
-    }));
+    }) + '\n');
   }, 0);
 });

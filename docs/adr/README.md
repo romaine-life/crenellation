@@ -21,7 +21,7 @@ We follow [MADR](https://adr.github.io/madr/) (Markdown Any Decision Records).
 
 We keep two layers, and they are **one system**, not two:
 
-- **ADRs (this folder) are authoritative for _decisions_** — the why, the when,
+- **ADRs (this folder) are authoritative for *decisions*** — the why, the when,
   the alternatives rejected. This is where a decision is made and recorded.
 - **The living contract docs** (`ui-art-direction.md`, `ui-kit-standard.md`, the
   `*-contract.md` family) are the consolidated **current-state** view — "what are

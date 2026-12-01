@@ -140,9 +140,9 @@ sealed bundles, empty chair, the Empire as arrangement rather than person.
 ## Sources
 
 - Encyclopaedia Britannica, "Titus"
-  https://www.britannica.com/biography/Titus
+  <https://www.britannica.com/biography/Titus>
 - Jewish Virtual Library, "The Destruction of the Second Temple"
-  https://www.jewishvirtuallibrary.org/the-destruction-of-the-second-temple
+  <https://www.jewishvirtuallibrary.org/the-destruction-of-the-second-temple>
 - Techgnosis, "Philip K. Dick's Divine Interference" (for PKD/VALIS interpretive
   context, not as conventional history)
-  https://techgnosis.com/philip-k-dicks-divine-interference/
+  <https://techgnosis.com/philip-k-dicks-divine-interference/>

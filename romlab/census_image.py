@@ -216,10 +216,10 @@ def main():
              json.loads((lab / "out" / "datanames.json").read_text())]
     runs = [(d["a"], d["b"]) for d in
             json.loads((lab / "out" / "dataruns.json").read_text())]
-    # region-level verdicts read and recorded in reviewed_entries.json: the
+    # region-level verdicts read and recorded in reviewed-entries.json: the
     # upper image and the board regions are data by judged evidence, minus
     # whatever code islands the function map carries inside them
-    rev_path = pathlib.Path(__file__).parent / "reviewed_entries.json"
+    rev_path = pathlib.Path(__file__).parent / "reviewed-entries.json"
     rev = json.loads(rev_path.read_text()) if rev_path.exists() else {}
     judged_ranges = [(int(r["lo"], 16), int(r["hi"], 16))
                      for r in rev.get("ranges", [])
@@ -308,9 +308,9 @@ def main():
         if not covered and in_regions(t):
             alarms.append((src, kind, t))
 
-    # a suspect that has been read and judged in reviewed_entries.json is
+    # a suspect that has been read and judged in reviewed-entries.json is
     # adjudicated: it stays in the record with its verdict, out of the alarm
-    reviewed_path = pathlib.Path(__file__).parent / "reviewed_entries.json"
+    reviewed_path = pathlib.Path(__file__).parent / "reviewed-entries.json"
     reviewed = json.loads(reviewed_path.read_text()) if reviewed_path.exists() else {}
     judged = {int(k, 16): v["verdict"] for k, v in reviewed.items()
               if isinstance(v, dict) and "verdict" in v}

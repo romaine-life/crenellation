@@ -105,7 +105,7 @@ function lit(entry: (a: number, m: System['m']) => void, label: string,
     sys.run(() => {
       if (n === 200 && process.env.IRQ_PHASE !== undefined) {
         writeFileSync(join(here, `draws-phase-${process.env.IRQ_PHASE}-${label}.txt`),
-          `cycles ${sys.m.cycles} irqTaken ${sys.m.irqTaken} steps ${sys.m.steps}`);
+          `cycles ${sys.m.cycles} irqTaken ${sys.m.irqTaken} steps ${sys.m.steps}` + '\n');
       }
       n += 1;
       // Drive the pattern's inputs. Without this every run is attract, which
@@ -150,7 +150,7 @@ describe('drawing', () => {
       seen.push(`${p.name}: ${d}`);
       counts[p.name] = d;
     }
-    writeFileSync(join(here, 'draws-patterns.txt'), seen.join('\n'));
+    writeFileSync(join(here, 'draws-patterns.txt'), seen.join('\n') + '\n');
     // Asserted, not merely recorded. This wrote a file and checked nothing,
     // which is how six patterns could report "380 0 0 0 0 380" on a green run:
     // the numbers were there to be read and nothing failed when they changed.
@@ -201,7 +201,7 @@ describe('drawing', () => {
     const lines = [a.note, b.note,
       differs ? `screens differ in ${differs} of ${a.screen.length} pixels`
         : `screens identical: ${a.screen.length} pixels`];
-    writeFileSync(join(here, 'draws.txt'), lines.join('\n'));
+    writeFileSync(join(here, 'draws.txt'), lines.join('\n') + '\n');
     // Two claims, two runs, and neither is a floor.
     //
     // With the ROM's rules, the two dispatchers must draw the SAME PICTURE -

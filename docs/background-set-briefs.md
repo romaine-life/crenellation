@@ -50,11 +50,11 @@ Style notes:
 
 ### Field Definitions
 
-**Name**
+#### Name
 
 A short production name for the set. It should be evocative but not lore-heavy.
 
-**Hidden scenario**
+#### Hidden scenario
 
 The private premise behind the set. This is not text that appears in the game.
 It is the thing the art knows and withholds.
@@ -74,7 +74,7 @@ Bad hidden scenarios:
 - the blue faction is at war with the red faction
 - a magical curse has transformed the land
 
-**Emotional contradiction**
+#### Emotional contradiction
 
 The tension that keeps the scene from becoming one-note. The world should not be
 only eerie, only cozy, only tragic, or only beautiful.
@@ -87,50 +87,50 @@ Examples:
 - defensive and unthreatened
 - ceremonial and unexplained
 
-**Visible residues**
+#### Visible residues
 
 Objects, arrangements, and environmental traces the art is allowed to show:
 bundles, swept roads, cold hearths, covered tables, repaired gates, tied cloth,
 stacked stones, candle soot, empty benches, old tools, worn tracks, road markers.
 
-**Forbidden explanation**
+#### Forbidden explanation
 
 Things the art must not show because they would resolve the scenario: arriving
 processions, refugees, active battle, named rulers, readable symbols, crowds,
 monsters, overt magic, explanatory signs, or readable faces.
 
-**World background**
+#### World background
 
 The broad scene for the page/battle background. It can be landscape, town edge,
 road, keep, chapel, bridge, field, snow, river, or another environment, as long
 as it supports the hidden scenario.
 
-**Pawn echo**
+#### Pawn echo
 
 The labor/road/field/low-wall residue of the hidden scenario.
 
-**Knight echo**
+#### Knight echo
 
 The travel/departure/patrol/stable/road-bend residue of the hidden scenario.
 
-**Bishop echo**
+#### Bishop echo
 
 The ritual/chapel/grave/threshold/candle residue of the hidden scenario.
 
-**Rook echo**
+#### Rook echo
 
 The wall/gate/repair/fortification/stone-mass residue of the hidden scenario.
 
-**Queen echo**
+#### Queen echo
 
 The garden/court/preparation/gathering/ceremonial-space residue of the hidden
 scenario.
 
-**King echo**
+#### King echo
 
 The command/keep/table/authority/central-room residue of the hidden scenario.
 
-**Style notes**
+#### Style notes
 
 The rendering lane. By default, all sets use the accepted refined pixel-art
 video-game background style from `background-art-contract.md`.

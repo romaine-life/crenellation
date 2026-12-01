@@ -160,6 +160,6 @@ describe('routines compared at a single-stepped boundary', () => {
     console.log(`single-stepped: ${matched}/${compared} cases match; `
       + `${pass.size} routines reproduce, ${fail.size} do not`);
     writeFileSync(join(here, 'truestep-result.json'),
-      JSON.stringify({ pass: [...pass], fail: [...fail], detail }, null, 1));
+      JSON.stringify({ pass: [...pass], fail: [...fail], detail }, null, 1) + '\n');
   }, 0);
 });

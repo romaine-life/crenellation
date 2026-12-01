@@ -75,7 +75,7 @@ def load():
             # how this file started. An object is a name plus the evidence for
             # it - `{"name": ..., "why": ...}` - which is the bar DELIVERY.md
             # sets: every name backed by something recorded, the way
-            # reviewed_entries.json records data verdicts. A wrong name is
+            # reviewed-entries.json records data verdicts. A wrong name is
             # worse than an address, and the only defence against one is being
             # able to read afterwards why it was chosen. New names take the
             # object form; the older bare strings are left as they are rather

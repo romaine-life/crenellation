@@ -244,7 +244,7 @@ def main():
     d.append("}")
     d.append("")
     d.append("export const ROUTINE_COUNT = %d;" % len(funcs))
-    (OUT / "dispatch.ts").write_text("\n".join(d), encoding="utf-8")
+    (OUT / "dispatch.ts").write_text("\n".join(d) + "\n", encoding="utf-8")
 
     total = sum(n for _, n in written)
     print("routines emitted: %d across %d files" % (total, len(written)))

@@ -85,6 +85,7 @@ in-game choice: `:root.reduce-motion` swaps the fall for a calm, still-staggered
 
 The land impact is a defined moment (~85% of the keyframe ≈ `arrival-delay + ~525ms` per
 unit), marked in `style.css` and `SkirmishBoard.tsx`. That is where two deferred pieces hook:
+
 1. the landing **sound cue** — needs a new SFX layer (only `bgm.js` exists today);
 2. the per-tile **landing effect** (dust on soil, splash on water, chips on stone) — authored
    sprite art per family per [ADR-0040](0040-feature-tiles-own-geometry-generate-material.md)

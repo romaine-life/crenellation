@@ -165,7 +165,7 @@ describe('instruction rules against the real 68000', () => {
     if (worst.length) console.log('failing forms:', worst.join(' | '));
     writeFileSync(join(here, 'insn-result.json'),
       JSON.stringify({ matched, compared, offMap, noRule,
-        failing: [...failing.keys()].map((h) => ({ hex: h, asm: labels.get(h) })) }));
+        failing: [...failing.keys()].map((h) => ({ hex: h, asm: labels.get(h) })) }) + '\n');
 
     expect(compared).toBeGreaterThan(3000);
     // Not "perfect" - this harness has never been perfect and saying so

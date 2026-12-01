@@ -14,7 +14,7 @@ As of current `main`, framing is done six different ways — one bespoke class
 namespace and art approach per screen:
 
 | Surface | Prefix | Rules | Framing technique | Verdict |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Settings | `settings-*` | 69 | baked full-frame crops, `background 100% 100%` stretch | best **art**, wrong **technique** |
 | Lobbies | `utility-*` | 80 | `border-image` 9-slice of full assets | right **technique** |
 | Campaign editor | `ce-*` | 165 | `slice-*` mini-assets + `100% 100%` stretch | broken |
@@ -78,7 +78,7 @@ the existing asset that becomes the basis for the canonical art (re-cut to true
 9-slice where it is currently a baked/stretched crop).
 
 | # | Type | Variants × states | Source today |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | **Button** | neutral / primary / danger × normal·hover·pressed·disabled | settings `neutral/primary/danger-button`; states from skirmish `action-*` (most complete) |
 | 2 | **Icon button** (square) | neutral / selected / danger | ce `icon-button*`, settings `stepper-button` |
 | 3 | **Panel / frame** | shell / content / rail / inset-well | settings `main-panel-frame`, `rail-panel-frame` |

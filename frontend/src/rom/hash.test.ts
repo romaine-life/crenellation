@@ -49,7 +49,7 @@ describe('fingerprint', () => {
         if (n >= FRAMES) throw STOP;
       }, viaDecompiled);
     } catch (e) { if (e !== STOP) throw e; }
-    writeFileSync(join(here, 'hash.txt'), marks.join('\n'));
+    writeFileSync(join(here, 'hash.txt'), marks.join('\n') + '\n');
     expect(n).toBeGreaterThan(0);
   }, 0);
 });

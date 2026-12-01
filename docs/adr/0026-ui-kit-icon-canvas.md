@@ -65,7 +65,7 @@ bounding box.**
 ### A. The canonical canvas — `64×64`, centered, equal margins
 
 | Property | Value |
-|---|---|
+| --- | --- |
 | Canvas | `64×64` transparent PNG, every kit content icon |
 | Placement | glyph centered; equal left/right and top/bottom margins |
 | Rendering | per [ADR-0014](0014-ui-chrome-low-fidelity-aesthetic.md) (low-fi, chunky); this ADR governs only the box |

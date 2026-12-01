@@ -16,6 +16,7 @@ no way to put a multi-tile set-piece (an exposed dino skeleton, buried ruins) ac
 edge the way StarCraft-1 terrain does.
 
 We want two things on the perimeter cliff:
+
 1. a **continuous** base — geology that flows across adjacent tiles, not a repeating stamp;
 2. occasional **story features** — set-pieces that span several tiles and don't feel
    grid-locked, and that **terminate cleanly** when they would run off the edge (never a

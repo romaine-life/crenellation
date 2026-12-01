@@ -114,7 +114,7 @@ for a, b in funcs:
 
 # hand-read names take precedence over every rule
 MANUAL = {}
-mp = HERE / "manual_names.json"
+mp = HERE / "manual-names.json"
 if mp.exists():
     # A duplicate key here is silent - json keeps the last and the earlier
     # name vanishes with no error, which is exactly how a hand-written name
@@ -125,7 +125,7 @@ if mp.exists():
         for k, v in pairs:
             if k in seen:
                 raise SystemExit(
-                    f"manual_names.json names {k} twice: {seen[k][0]!r} then "
+                    f"manual-names.json names {k} twice: {seen[k][0]!r} then "
                     f"{v[0]!r}. json keeps only the last, so the first is "
                     f"silently lost - delete one.")
             seen[k] = v

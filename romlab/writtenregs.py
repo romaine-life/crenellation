@@ -73,7 +73,7 @@ def main():
                 out["%x" % addr] = sorted(names)
             addr += ins.size
 
-    OUT.write_text(json.dumps(out))
+    OUT.write_text(json.dumps(out) + "\n")
     print("instructions with a register write: %d -> %s" % (len(out), OUT))
 
 

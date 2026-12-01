@@ -81,7 +81,7 @@ of the mode toggle except itself, so no control can leak or duplicate across
 modes. Depth varies per branch — that's fine; namespacing, not symmetry, is the
 rule.
 
-```
+```text
 mode  (Catalog · Lab · Viewer)                 ← topbar · tier-1 · 3 persistent tabs
 │                                                 (always present, decoupled from category)
 ├─ Catalog

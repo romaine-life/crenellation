@@ -72,6 +72,6 @@ describe('stack balance across calls', () => {
     ];
     // eslint-disable-next-line no-console
     console.log(notes.join('\n'));
-    writeFileSync(join(here, 'stackcheck.txt'), notes.join('\n'));
+    writeFileSync(join(here, 'stackcheck.txt'), notes.join('\n') + '\n');
   }, 0);
 });

@@ -67,6 +67,6 @@ describe('computed jump landing on its table base', () => {
       try { call(entry, m); } catch (e) { err = (e as Error).message.slice(0, 50); }
       out.push(`${entry.toString(16)}: ${log.join(' | ') || '(no reads in window)'}  ${err}`);
     }
-    writeFileSync(join(here, 'jt-trace.txt'), out.join('\n'));
+    writeFileSync(join(here, 'jt-trace.txt'), out.join('\n') + '\n');
   }, 0);
 });

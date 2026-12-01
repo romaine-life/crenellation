@@ -16,6 +16,7 @@ faces to the top's palette, and saves a single `<fam>-<n>.png`. The renderer dra
 one `<img>` per cell.
 
 That fuses two things that want to vary **independently**:
+
 - The **roadmap** needs the SIDE to change while the TOP stays the same tile:
   **river terrain → waterfalls** (a river top with falling water on its side), and
   **frayed perimeter edges** (a normal top whose void-facing side is torn rock).

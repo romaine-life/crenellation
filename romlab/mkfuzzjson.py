@@ -39,7 +39,7 @@ def main():
             "din": vals[:8], "ain": vals[8:14],
             "out": out, "hash": body[2].strip(),
         })
-    OUT.write_text(json.dumps({"cases": cases, "noreturn": noreturn}))
+    OUT.write_text(json.dumps({"cases": cases, "noreturn": noreturn}) + "\n")
     print("cases: %d   no-return: %d   -> %s"
           % (len(cases), sum(len(v) for v in noreturn.values()), OUT))
 

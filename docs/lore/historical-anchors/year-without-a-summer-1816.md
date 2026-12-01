@@ -151,9 +151,9 @@ people doing necessary work, not symbols.
 ## Sources
 
 - National Park Service, "1816 - The Year Without Summer"
-  https://www.nps.gov/articles/000/1816-the-year-without-summer.htm
+  <https://www.nps.gov/articles/000/1816-the-year-without-summer.htm>
 - UCAR Center for Science Education, "Mount Tambora and the Year Without a
   Summer"
-  https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer
+  <https://scied.ucar.edu/learning-zone/how-climate-works/mount-tambora-and-year-without-summer>
 - NOAA NESDIS, "This Day In History: Mount Tambora Explosively Erupts in 1815"
-  https://www.nesdis.noaa.gov/news/day-history-mount-tambora-explosively-erupts-1815
+  <https://www.nesdis.noaa.gov/news/day-history-mount-tambora-explosively-erupts-1815>

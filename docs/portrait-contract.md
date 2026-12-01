@@ -5,6 +5,7 @@ is a **separate render contract from the true-isometric board sprite** — the b
 top-down gameplay projection; a portrait needs an eye-level, dimensional "hero" shot.
 
 ## Camera
+
 - **Perspective** lens, 55mm on a 36mm sensor (mild, flattering portrait depth) — *not*
   orthographic.
 - **Eye-level**: elevation **+10°** above the look-at point.
@@ -26,10 +27,12 @@ top-down gameplay projection; a portrait needs an eye-level, dimensional "hero" 
   Lighting + materials come from the unit's source `.blend` (same look as the board).
 
 ## Hero yaw
+
 All pieces (pawn, knight, bishop, rook, queen, king): `30°` (frontal-¾). The unit faces
 in-game south; the camera orbits 30° off the front.
 
 ## Palettes
+
 One portrait **per team palette** (`navy-blue`, `crimson`, `golden`, `emerald`) — same
 material-swap recipe as the board sprites: the body "navy stone" material is recolored, gold
 accents are kept, except `golden` which swaps accents to dark iron and makes the body a
@@ -53,10 +56,12 @@ lathe set: helmeted pawn (`docs/art/archive/units/pawn/pawn_helmet.blend`), orna
 (`king-crown`). See `render_all.sh` for the exact map.
 
 ## Asset path & wiring (live render — PR #189)
+
 The HUD does **not** load a pre-baked PNG. The Selected-Unit portrait, the roster slots, and the
 Portrait editor previews all render **live in the browser** through one shared `<UnitPortrait>`
 component (`frontend/src/ui/PortraitEditor.tsx`) and the `.unit-portrait` CSS box
 (`frontend/src/style.css`):
+
 - **Master render:** `/assets/portrait-editor/<piece>/<palette>.png` (full-body, transparent).
 - **Crop:** per-piece `cx, cy, s` from `frontend/src/art/portraitCrops.json` (the committed
   source of truth the HUD reads), applied via `CroppedView` so the bust fills the box at the
@@ -71,6 +76,7 @@ and can't diverge — change the crop in the editor, commit it to `portraitCrops
 surface updates. No re-bake.
 
 ## The baked PNGs are superseded (decision, PR #189 follow-up)
+
 `/assets/units/<piece>/portrait/<palette>.png` (via `portraitPath()` in `frontend/src/core/pieces.ts`)
 and the bake that produces them (`bake_finals.sh` below) are **no longer consumed by the game** —
 the HUD renders live from the masters above. They are **retained only as studio catalog artwork**
@@ -80,6 +86,7 @@ source of truth; run the bake only to refresh that catalog reference — it is n
 HUD, and re-baking does not affect what the HUD shows.
 
 ## Framing workflow (current)
+
 1. Open the **Portrait Editor** (`/portrait-editor`, `frontend/src/ui/PortraitEditor.tsx`) — the
    full-body master with a draggable/zoomable square crop and a live `<UnitPortrait>` preview at
    HUD size.
@@ -92,6 +99,7 @@ Editor masters live at `/assets/portrait-editor/<piece>/<palette>.png`. The mast
 `docs/art/unit-concepts/portraits/crops.json` (distinct from the HUD's `portraitCrops.json`).
 
 ## Reproduce (low-level)
+
 - Single blend piece: `blender -b --python docs/art/unit-concepts/portraits/portrait_render.py -- <blend> <outfile> <palette> <r> <g> <b> <keep|iron> <yaw> [metal] [rough]` (`PORTRAIT_TZ`/`PORTRAIT_SPAN`/`PORTRAIT_RES` env override framing/resolution)
 - Knight (procedural): `blender -b --python docs/art/unit-concepts/portraits/knight_portrait.py -- <palette> <outfile> <yaw>`
 - `render_all.sh` renders the older full-bust framing directly to the final paths — superseded by the editor+bake workflow above (running it overwrites the baked crops).

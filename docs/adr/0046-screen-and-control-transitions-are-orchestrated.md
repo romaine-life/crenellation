@@ -25,8 +25,8 @@ transitions layered on top are scattered and contradictory:
 - The settings **entry fade** ran *settings only*; light hops (menu↔settings) faded one way
   and snapped the other.
 
-So adding/removing a button or a screen means re-deriving the `mounted`-state + `requestAnimationFrame`
-+ CSS dance every time, and two screens that should feel identical don't. (It also produced a
+So adding/removing a button or a screen means re-deriving the `mounted`-state + `requestAnimationFrame` +
+CSS dance every time, and two screens that should feel identical don't. (It also produced a
 production incident — a bare `.settings-shell { opacity: 0 }` blanked the main menu, which
 reuses that class.)
 

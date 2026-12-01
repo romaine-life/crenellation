@@ -157,7 +157,7 @@ describe('routines compared by what they write', () => {
     // eslint-disable-next-line no-console
     console.log(`writes: ${matched}/${compared} routines reproduce their write sequence`);
     writeFileSync(join(here, 'write-result.json'),
-      JSON.stringify({ pass: [...pass], fail: [...fail], detail }));
+      JSON.stringify({ pass: [...pass], fail: [...fail], detail }) + '\n');
 
     expect(compared).toBeGreaterThan(200);
     // Not "perfect" - this harness has never been perfect and saying so

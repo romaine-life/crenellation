@@ -153,9 +153,9 @@ beside an unseen war.
 ## Sources
 
 - Commonwealth War Graves Commission, "Lijssenthoek Military Cemetery"
-  https://www.cwgc.org/visit-us/find-cemeteries-memorials/cemetery-details/14900/lijssenthoek-military-cemetery/
+  <https://www.cwgc.org/visit-us/find-cemeteries-memorials/cemetery-details/14900/lijssenthoek-military-cemetery/>
 - Commonwealth War Graves Commission, "Lijssenthoek Military Cemetery" visitor
   leaflet PDF
-  https://www.cwgc.org/media/wpgfpi2p/lijssenthoek-military-cemetery-en.pdf
+  <https://www.cwgc.org/media/wpgfpi2p/lijssenthoek-military-cemetery-en.pdf>
 - Lijssenthoek Military Cemetery Visitor Centre, "Visitor Centre"
-  https://www.lijssenthoek.be/en/page/160/visitor-centre.html
+  <https://www.lijssenthoek.be/en/page/160/visitor-centre.html>

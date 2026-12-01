@@ -9,7 +9,7 @@ Everything below is measured. Where a number is missing it says so.
 ## 1. The code — essentially done
 
 | | |
-|---|---|
+| --- | --- |
 | Routines | 906, every one recompiled and decompiled |
 | Bytes of the image with a verdict | all of it: code in a routine, or data with recorded evidence |
 | Discovery | dry on 2026-07-29, three consecutive sweeps, both instruments |
@@ -24,7 +24,7 @@ Remaining: nothing here. 0xB032 was the last, and it is gone.
 The two translations run the same game. Measured 2026-08-02:
 
 | | |
-|---|---|
+| --- | --- |
 | Frames compared, both dispatchers | 19,200 — every input pattern to its own end |
 | Work RAM, playfield and palette | byte-identical at every frame of every pattern |
 | Writes compared | 62 million, identical in address, value and order |
@@ -76,7 +76,7 @@ everything below is what is actually between here and a product.
 You cannot change what you cannot find.
 
 | | | moved this session |
-|---|---|---|
+| --- | --- | --- |
 | Functions named semantically and uniquely | **1,187 of 1,187** | from 667 |
 | Still named for their address (`fn_0ccb2`) | **0** | from 536 |
 | Parameters named | 3,137 of 6,279 (50%) | from 2,304 |

@@ -11,7 +11,7 @@ with no manifest to regenerate and no redeploy. The frontend talks only to the
 backend's own contract, never to Azure directly (*borrow primitives, not
 boundaries*).
 
-```
+```text
 browser ── GET /api/bgm ──▶ chess-tactics backend ── List Blobs (+metadata) ──▶ Azure Blob (bgm container)
    └────────── <audio> streams tracks directly from <bgm>/<file> (no-cors, public-read) ──────────┘
 ```

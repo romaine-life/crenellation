@@ -198,7 +198,7 @@ describe('every routine against the real 68000', () => {
     for (const c of fuzz.cases) if (!bad.has(c.entry)) okSet2.add(c.entry);
     writeFileSync(
       join(here, 'fuzz-result.json'),
-      JSON.stringify({ pass: [...okSet2], fail: [...bad.keys()] }),
+      JSON.stringify({ pass: [...okSet2], fail: [...bad.keys()] }) + '\n',
     );
 
     expect(compared).toBeGreaterThan(600);

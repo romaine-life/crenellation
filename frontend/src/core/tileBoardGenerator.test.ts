@@ -113,7 +113,9 @@ describe('generateSocketBoard', () => {
       expect(board.stats.missingPlacements).toBe(0);
       expect(board.cells.some((cell) => cell.missing?.kind === 'unsupported-junction')).toBe(false);
     }
-  });
+    // No time limit: 80 fixed seeds give the same boards however long they take, and the
+    // default 5 s ran out on a runner shared with the ROM suites (crenellation PR 31).
+  }, 0);
 
   it('reports missing art without creating illegal neighbor edges', () => {
     const catalogWithMissingArt = [
@@ -130,7 +132,8 @@ describe('generateSocketBoard', () => {
       expect(board.stats.missingPlacements).toBe(board.cells.filter((cell) => cell.missing).length);
       expect(board.cells.every((cell) => cell.missing?.kind !== 'unsupported-junction')).toBe(true);
     }
-  });
+    // No time limit, for the same reason as the stress test above.
+  }, 0);
 });
 
 function transitionAssetsForPairs(pairIds: TerrainPairId[]): TileSocketAsset[] {

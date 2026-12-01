@@ -226,9 +226,9 @@ describe('colour base', () => {
     } catch (e) { if (e !== STOP) { /* the run ends how it ends */ } }
     for (const r of regsAt) seen.set('REGS ' + r, 0);
     writeFileSync(join(here, `a0seq-${who}.txt`),
-      a0seq.join(',').slice(0, 4000000));
+      a0seq.join(',').slice(0, 4000000) + '\n');
     const rows = [...seen.entries()].sort((a, b) => b[1] - a[1]);
     writeFileSync(join(here, `colour-${who}.txt`),
-      rows.map(([k, c]) => `${k}  x${c}`).join('\n'));
+      rows.map(([k, c]) => `${k}  x${c}`).join('\n') + '\n');
   }, 0);
 });

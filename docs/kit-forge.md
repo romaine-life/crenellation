@@ -90,8 +90,8 @@ to alpha locally with `$CODEX_HOME/skills/.system/imagegen/scripts/remove_chroma
 
 The native paid-API path (gpt-image-1.5 `background=transparent`) is **rejected on
 cost** — the subscription's flagship model (gpt-image-2) deliberately dropped
-native transparency, and pinning the older model requires the paid API. Chroma-key
-+ despill is the community-standard way to get transparency from a gpt-image-2-class
+native transparency, and pinning the older model requires the paid API. Chroma-key +
+despill is the community-standard way to get transparency from a gpt-image-2-class
 model; it is the method here, not a placeholder.
 
 Key color: `#00ff00` for steel/blue/gold chrome (no pure green in the palette);

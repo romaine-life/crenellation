@@ -220,6 +220,7 @@ DB-down branch that previously had no message), else a generic failure.
 Each step is independently deployable and reversible.
 
 **Step 1 — Fix the prod bug (frontend-only; no DB, no auth).**
+
 - Add `frontend/public/assets/campaigns/official.json` (curated officials, `off-`
   digit-free ids, `formatVersion 1`) — seed it from today's demo content re-id'd
   into the `off-` namespace so the official tier is real content from day one.
@@ -240,6 +241,7 @@ Each step is independently deployable and reversible.
   no `off-` id into `campaign_workspaces`.
 
 **Step 2 — Admin authoring of officials (backend; append-only migration).**
+
 - `MIGRATIONS` v4: create `official_campaigns` (clone of `design_portfolios`).
 - `GET /api/official-campaigns/:id` (public, `{portfolio:{data,...}}` envelope) +
   `PUT` (`requireAdmin`); add the `requireAdmin` helper and `ADMIN_EMAILS` (fail-
@@ -257,10 +259,12 @@ Each step is independently deployable and reversible.
   with the DB stopped the official GET falls back to the file and the game plays.
 
 **Step 3 — Lock in tier separation (frontend-only).**
+
 - Enforce the `saveWorkspaceNow` origin-filter + tag-strip end-to-end; add the
   auth-change re-merge. No data migration.
 
 **Step 4 — Weekly bake-back (GitHub Actions cron).**
+
 - New workflow: `schedule` weekly + `workflow_dispatch`; `curl` the public official
   GET → `jq` → `official.json`; `git diff --cached --quiet` guard; commit `[skip
   ci]` + push to `main` as `github-actions[bot]`.
@@ -277,20 +281,24 @@ per-user CRUD table, zero callers).
 ## Pros and Cons of the Options
 
 ### A. Code-owned file only
+
 - Good: maximal DB-independence; content fully in git; trivial.
 - Bad: no live publishing — every official change needs a commit + deploy.
 
 ### B. Live global DB doc only
+
 - Good: live admin publishing; mirrors `design_portfolios`.
 - Bad: **violates the no-DB-dependency invariant** — officials vanish on a DB
   outage with no bundled fallback. Rejected.
 
 ### C. Status quo (per-user only)
+
 - Good: zero work.
 - Bad: does not meet the requirement; officials remain invisible to signed-in
   empty users and to anonymous visitors.
 
 ### D. Tiered file + DB override + weekly bake-back (chosen)
+
 - Good: satisfies every driver; contains A as Step 1; live publishing without
   sacrificing DB-independence; git-recoverable.
 - Bad: two homes to keep in sync (bounded weekly drift); a new endpoint + env var.

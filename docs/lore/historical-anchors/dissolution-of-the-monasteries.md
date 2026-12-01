@@ -107,9 +107,9 @@ authority remains as furniture and stone, not as a person.
 ## Sources
 
 - English Heritage, "What Became of the Monks and Nuns at the Dissolution?"
-  https://www.english-heritage.org.uk/learn/histories/dissolution/
+  <https://www.english-heritage.org.uk/learn/histories/dissolution/>
 - The National Archives research guide, "Dissolution of the monasteries
   1536-1540"
-  https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/dissolution-monasteries-1536-1540/
+  <https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/dissolution-monasteries-1536-1540/>
 - Encyclopaedia Britannica, "United Kingdom - The break with Rome"
-  https://www.britannica.com/place/United-Kingdom/The-break-with-Rome
+  <https://www.britannica.com/place/United-Kingdom/The-break-with-Rome>

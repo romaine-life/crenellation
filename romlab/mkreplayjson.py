@@ -30,7 +30,7 @@ def main():
             "out": [int(x, 16) for x in body[1].split()],
             "hash": body[2].strip(),
         })
-    OUT.write_text(json.dumps(cases))
+    OUT.write_text(json.dumps(cases) + "\n")
     print("replay cases: %d -> %s" % (len(cases), OUT))
 
 

@@ -143,6 +143,7 @@ every PUT body (canonical Workspace shape per ADR-0038).
   confirmed, admin-gated act), not a global mode. Note `mapSaveError`'s 503 branch.
 
 ### Phase 1 acceptance
+
 As admin: Crown of Valoria is selectable, editable inline, no padlock, shows
 "OFFICIAL"; editing it reveals "Publish to all players" → confirm → publishes the
 official slice only (private campaigns never enter the official row). As non-admin
@@ -200,6 +201,7 @@ green with rewritten store tests. No remaining `officialMode` references.
 - Keep "Copy board link" unchanged.
 
 ### Phase 2 acceptance
+
 `/campaigns-next` → select a level → **Edit Board** → paint tiles/units → **Save**
 (private) / **Publish to all players** (official, admin only) flips the chip;
 reload `/edit?...` restores the EXACT board; **Test Play** launches with painted
@@ -222,6 +224,7 @@ the per-user row.
   read-only rules from Phase 1 already apply.
 
 ### Phase 3 acceptance
+
 `/edit` cold → paint → Save → the level appears under **Unassigned levels** →
 **Attach** moves it into the selected campaign; both survive a reload
 (round-trips through `campaign_workspaces`). No `off-` id in the per-user row.

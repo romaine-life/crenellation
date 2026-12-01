@@ -9,7 +9,7 @@
 // The bar, from DELIVERY.md: no `fn_[0-9a-f]+` identifier survives, and every
 // name is backed by recorded evidence rather than being plausible. This
 // measures the first half - the second lives in names.curated.json and
-// manual_names.json, where a name is a data change with its reason beside it.
+// manual-names.json, where a name is a data change with its reason beside it.
 //
 // The function half of the bar is MET, as of 2026-08-02: 1,187 of 1,187 carry
 // a name that says what they do, and this asserts exactly that rather than

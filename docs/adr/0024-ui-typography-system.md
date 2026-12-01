@@ -56,7 +56,7 @@ mandatory.
 ### A. Families — four roles; a token is the only legal way to set one
 
 | Token | Role |
-|---|---|
+| --- | --- |
 | `--ds-font-display` / `--ds-font-pixel` | Default game UI — buttons, labels, dialog, headings (the two are the same stack) |
 | `--ds-font-serif` | Long-form / emphasis prose where serif reads better |
 | `--ds-font-sans` | Neutral fallback UI |
@@ -71,7 +71,7 @@ mandatory.
 ### B. Size scale — the existing six steps + one display step; map roles, not pixels
 
 | Step | Intended use |
-|---|---|
+| --- | --- |
 | `--ds-text-2xs` | eyebrow / status / micro |
 | `--ds-text-xs` | caption / button label |
 | `--ds-text-sm` | control label / descriptor |

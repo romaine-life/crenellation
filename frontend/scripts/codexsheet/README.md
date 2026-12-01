@@ -7,7 +7,7 @@ drift: gate/crown/muzzle flip between frames). This folder reproduces that.
 ## Steps
 
 | # | Script | Does | Output |
-|---|--------|------|--------|
+| --- | -------- | ------ | -------- |
 | 0 | `docs/art/unit-concepts/blender-units/rook-claude/render_versions.py` | Render a piece's 8 Blender angles. Only needed for designs without renders — the rook uses **ruinwall**: `blender --background --python …/render_versions.py -- ruinwall` → `assets/units/rook/candidate-ruinwall/`. The other 5 pieces reuse their existing `assets/units/<piece>/navy-blue/` renders. | `candidate-<piece>/` |
 | 1 | `1-build-grid.py <piece>` | Assemble the 8 angles into one 2×4 magenta grid (the structure reference). | `docs/art/unit-concepts/codex-sheets/<piece>-blender-grid.png` |
 | 2 | `2-restyle-sheet.py <piece>` | One Codex img2img pass: redraw the whole grid in the target style (`assets/art/skirmish-style-target.png`), keeping each cell's pose. Chroma-keys magenta → alpha. | `…/<piece>-sheet.png` (+ `-raw`) |

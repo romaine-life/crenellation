@@ -35,17 +35,17 @@ Diagnose in this order:
 
 1. Check which process owns port `3000`.
 
-```powershell
-Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue |
-  Select-Object LocalAddress,LocalPort,State,OwningProcess
-```
+   ```powershell
+   Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue |
+     Select-Object LocalAddress,LocalPort,State,OwningProcess
+   ```
 
 2. Check the Vite logs.
 
-```powershell
-Get-Content frontend/.codex-vite-3000.log -Tail 120
-Get-Content frontend/.codex-vite-3000.err.log -Tail 120
-```
+   ```powershell
+   Get-Content frontend/.codex-vite-3000.log -Tail 120
+   Get-Content frontend/.codex-vite-3000.err.log -Tail 120
+   ```
 
 3. Look for compile errors, unresolved merge markers, missing imports, or stale HMR state.
 

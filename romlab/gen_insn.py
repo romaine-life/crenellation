@@ -66,7 +66,7 @@ def main():
     lines.append("  }")
     lines.append("  throw new Error('no rule for encoding ' + hex);")
     lines.append("}")
-    (OUT / "insn-run.ts").write_text("\n".join(lines), encoding="utf-8")
+    (OUT / "insn-run.ts").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("encodings emitted: %d   skipped (branch, call or no rule): %d" % (n, skipped))
 
 

@@ -358,7 +358,7 @@ describe('routines compared at the instruction the chip stopped on', () => {
     // eslint-disable-next-line no-console
     writeFileSync(join(here, 'stepstate-result.json'),
       JSON.stringify({ pass: [...pass], fail: [...fail],
-        skipped: [...skipped.entries()].map(([e, w]) => ({ entry: '0x' + e.toString(16), why: w })), detail }));
+        skipped: [...skipped.entries()].map(([e, w]) => ({ entry: '0x' + e.toString(16), why: w })), detail }) + '\n');
 
     expect(compared).toBeGreaterThan(200);
     // Not "perfect" - this harness has never been perfect and saying so

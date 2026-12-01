@@ -18,18 +18,18 @@ Static, run after every regeneration (all in `romlab/`):
 
 Dynamic, run against the port and against silicon:
 
-3. `sweep.sh` — the **pure decompiled** game under every input pattern below,
+1. `sweep.sh` — the **pure decompiled** game under every input pattern below,
    recording every address the map has no function for. The pure run is the
    point: a census that falls back to the recompiler takes a different path
    from the first gap onward and misses the rest. It patches the census seam
    into the generated `decompiled.ts` and puts the file back afterwards; the
    patterns live in `sweep.test.ts.tmpl`. `census.sh` is the older
    single-pattern version of the same idea.
-4. `sweeploop.sh` — runs 3 in a loop, feeds every find back through
+2. `sweeploop.sh` — runs `sweep.sh` in a loop, feeds every find back through
    regeneration, and repeats until a sweep finds nothing. Each fix lets the
    game run further and reveals the next, so one pass is never enough:
    attract alone was dry at 901 routines while a joined player was not.
-5. The MAME sweeps (`groupsweep.sh`, `mapsweep.sh`, `findaddr.sh`) — the real
+3. The MAME sweeps (`groupsweep.sh`, `mapsweep.sh`, `findaddr.sh`) — the real
    chip under input patterns, watching for a PC outside the function map.
    MAME lives at `D:\Emulation\MAME\mame.exe`; roms and nvram under the main
    checkout's `romlab/`.

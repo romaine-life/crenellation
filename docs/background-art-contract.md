@@ -57,7 +57,7 @@ Purpose:
 Initial archetype set:
 
 | Piece | Environmental archetype |
-|---|---|
+| --- | --- |
 | Pawn | field edge, muddy road, low village wall, tilled earth, distant roofs |
 | Knight | forest road, stable yard, mountain pass, snow track |
 | Bishop | chapel wall, cloister garden, graveyard with spring flowers, candlelit stone |

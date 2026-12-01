@@ -14,7 +14,7 @@ Measured, not asserted. Every routine is run on the real 68000 under MAME and
 again in the TypeScript port from byte-identical starting state, and compared.
 
 | | |
-|---|---|
+| --- | --- |
 | Routines in the overlay | 753 |
 | **Verified against hardware** | **753** |
 | Outstanding | 0 |
@@ -39,7 +39,7 @@ compared on every register and every byte either could have touched
 emitted.
 
 | | |
-|---|---|
+| --- | --- |
 | Decompiled functions | 1,064 |
 | ROM routines among them | 778 |
 | Entry points | ~300 |
@@ -440,7 +440,7 @@ Nothing falls through the accounting now - all 753 routines land in exactly one
 category. The 39 that no harness can judge break down as:
 
 | | |
-|---|---|
+| --- | --- |
 | every snapshot was taken after the chip faulted | 31 |
 | no snapshot at any stopping point | 5 |
 | read hardware the port does not model | 2 |
@@ -490,6 +490,7 @@ Register note: MAME's m68k state exposes the stack as `SP`, not `A7`.
 ## Verified
 
 ### Graphics decompressor â€” `0x11F2A`
+
 - **Port:** `romlab/unpack.py` (`decode_strip`)
 - **Evidence:** `romlab/compare_decomp.py` â€” 12 cases, 8192-byte buffers
   compared in full, all identical. Cases cover the four literal modes, an
@@ -502,6 +503,7 @@ Register note: MAME's m68k state exposes the stack as `SP`, not `A7`.
   cases match exactly.
 
 ### Terrain painter / second decompressor - `0x124BE`
+
 - **Port:** `romlab/unpack2.py` (`decode`)
 - **Evidence:** `romlab/compare_terrain.py` - 10 cases, full buffers identical,
   and the routine's stateful rotation counter matches after every call.
@@ -516,6 +518,7 @@ Register note: MAME's m68k state exposes the stack as `SP`, not `A7`.
   earlier flattened the ground texture.
 
 ### Block recolour - `0x11FF8`
+
 - **Port:** `romlab/compare_recolor.py` (`recolor_block`)
 - **Signature:** `recolor_block(long dest @+4, long palette_base @+8)` - the
   word at +10 is what it actually reads, i.e. the low half of a pushed int.
@@ -526,6 +529,7 @@ Register note: MAME's m68k state exposes the stack as `SP`, not `A7`.
   all 64 pixels identical, palette bases 0x00 through 0xF0.
 
 ### Rectangle palette remap - `0x1217E`
+
 - **Port:** `romlab/compare_remap.py` (`remap_rect`)
 - **Signature:** `remap_rect(long dest @+4, long table @+8, long width @+12,
   long height @+16)`
@@ -537,6 +541,7 @@ Register note: MAME's m68k state exposes the stack as `SP`, not `A7`.
   4x16, 12x12 and 32x2 with different remap tables, all pixels identical.
 
 ### Screen dissolve - `0x11E10`
+
 - **Port:** `romlab/compare_dissolve.py` (`dissolve_sequence`)
 - **Behaviour:** clears the framebuffer in pseudo-random order with an LFSR:
   seed and polynomial both `0xB400`; each step is `lsr.l #1` and, on carry,
@@ -549,6 +554,7 @@ Register note: MAME's m68k state exposes the stack as `SP`, not `A7`.
   **61441 leading entries identical**, an entire dissolve pass.
 
 ### Random number generator - `0x11E58`  *(first game-logic routine)*
+
 - **Port:** `romlab/compare_rng.py` (`random`)
 - **Signature:** `random(long n @+4) -> long`, called from 10 sites. This is
   the RNG behind piece selection and other in-game randomness.
@@ -646,6 +652,7 @@ match the screen scored only 34.6%; with the correct expansion the playfield
 alone explains 97.8-99.9% of it. `romart.py` and `screens.py` were corrected.
 
 ### Cell address - `0x11BD8`
+
 - **Port:** `romlab/compare_board.py` (`cell_address`)
 - **Behaviour:** `base + x*32 + y` where the packed argument is a word, x in the
   high byte and y in the low. Both operands are byte sized, so coordinates wrap
@@ -654,6 +661,7 @@ alone explains 97.8-99.9% of it. `romart.py` and `screens.py` were corrected.
   origin, interior points and two out-of-range coordinates. All identical.
 
 ### Distance approximation - `0x11D5C`
+
 - **Port:** `romlab/compare_board.py` (`distance`)
 - **Behaviour:** *not* the usual `max + min/2 - min/8`. The routine puts the
   larger operand in d0 and the smaller in d1, then computes `min*min / max`
@@ -670,6 +678,7 @@ alone explains 97.8-99.9% of it. `romart.py` and `screens.py` were corrected.
   chasing it. **18/18 after the fix.**
 
 ### Piece walker and the shape table - `0x8B4`, table at `0xFE4E`
+
 - **Port:** `romlab/compare_pieces.py` (`place`)
 - **Signature:** `place(word packed_xy @+8, long script @+0xA, long stamp @+0xE)`
   called as `jsr $8b4.w` - **absolute short**. That is why an earlier search for
@@ -692,6 +701,7 @@ alone explains 97.8-99.9% of it. `romart.py` and `screens.py` were corrected.
   and the return value identical for every piece.**
 
 ### Rotation groups - table at `0x1163A`-`0x11739`
+
 The 40 shapes are not 40 independent pieces. They are **13 rotation groups**,
 each a run of pointers to shape entries, terminated by a `0` and then a pointer
 back to the group's own start. Rotating a piece is simply advancing that pointer
@@ -721,6 +731,7 @@ indexed by a byte drawn from the shuffled bag - see the bag builder above, both
 ported and verified.
 
 ### Event-table membership - `0xEFFA`
+
 - **Port:** `romlab/verify11.lua` companion in the same file (`event_pending`)
 - **Behaviour:** the phase machine asks "has this event fired?" by scanning a
   table of 12-byte records at `0x3E1CF6`, count in the word at `0x3E1CF4`,
@@ -733,6 +744,7 @@ ported and verified.
   duplicates, and a longer table. **12/12 identical.**
 
 ### Board coordinate to screen address - `0x11BEC`
+
 - **Port:** `romlab/verify12.lua` companion (`screen_address`)
 - **Behaviour:** `0x200004 + ((y << 9) + x) << 3`, where x is added as a **byte**
   so it wraps into the low 8 bits rather than carrying. Net effect: each board
@@ -744,6 +756,7 @@ ported and verified.
   coordinates chosen to exercise the byte-sized add. **15/15 identical.**
 
 ### Territory scoring - `0x865E`
+
 - **Port:** `romlab/verify14.lua` companion (`award`)
 - **Signature:** `score(player_struct @+8)`. It reads the claimed-cell count
   from `player+0x58`, finds the first entry in the threshold table at `0x117CE`
@@ -764,6 +777,7 @@ ported and verified.
   set up. A 42x30 board makes those counts unreachable in play.
 
 ### Aiming direction - `0x11CF8`
+
 - **Port:** `romlab/verify15.lua` companion (`direction`)
 - **Signature:** `direction(long dx @+4, long dy @+8) -> 0..7`
 - **Behaviour:** compares `|dx|` and `|dy|` against a **7/16 ratio** - roughly
@@ -779,6 +793,7 @@ ported and verified.
   and the 16-bit extremes. **35/35 identical.**
 
 ### Damage - `0x8598` selects, `0x8606` applies
+
 - **Port:** `romlab/compare_damage.py` (`damage_step`)
 - **Damage is a scripted list of coordinates, not a computed blast radius.**
   `0x8598` walks the three player structs (stride `0x7E` from `0x3E1968`), and
@@ -798,6 +813,7 @@ ported and verified.
   cells, the cursor, and the event count.
 
 ### Piece rotation - `0x5AFC`
+
 - **Port:** `romlab/verify17.lua` companion (`rotate`)
 - **Signature:** `rotate(long *slot) -> 0 or 1`, where `slot` is `&player->0x24`
 - **Behaviour:** advance the piece pointer by one entry. If the new entry is the
@@ -810,6 +826,7 @@ ported and verified.
   since nothing in the test told it how many groups to expect.
 
 ### Piece selection - the bag builder `0x59EE`
+
 - **Port:** `romlab/compare_bag.py` (`build`)
 - **Rampart does not draw a random piece each turn. It builds a bag.** A weight
   list chosen by **player kind and level** says how many copies of each rotation
@@ -844,6 +861,7 @@ ported and verified.
   memory at the true addresses reproduces it exactly.
 
 ### Flood-fill span scanner - `0x65AA`
+
 - **Port:** `romlab/compare_span.py` (`scan_span`)
 - **Signature:** `scan_span(word start @+8, word end @+0xA, byte value @+0xF)`
 - **Behaviour:** walks a **column** of the board (cells are `x*32 + y`, so
@@ -862,11 +880,12 @@ ported and verified.
   and the final stack pointer.
 
 ### Projectile flight - `0x7008`
+
 - **Port:** `romlab/compare_shot.py` (`step`, `screen`)
 - **Rampart flies a shot as a ground-plane vector plus an independent height**,
   which is what produces the arc without any trigonometry:
 
-```
+```text
 x += vx ; y += vy          positions are in 1/64 units
 height += vz               using vz BEFORE gravity is applied
 vz -= 1                    gravity, one unit per frame
@@ -877,6 +896,7 @@ screen_y = (y - height) >> 6
   The shadow travels the ground plane in a straight line and the height lifts
   the sprite off it. When height reaches zero or below the shot has landed: the
   final position stands and the velocities and height are cleared.
+
 - Shot state is the `0x1A`-byte record: vx at +6, x at +8, vy at +0xA, y at
   +0xC, vz at +0xE, height at +0x10, the target at +0x12/+0x14 and the sprite
   at +0x16.
@@ -893,6 +913,7 @@ screen_y = (y - height) >> 6
     integration happening before the clear.
 
 ### Cannon aiming handler - `0x6C20`
+
 - **Port:** `romlab/verify21.lua` companion (`aim`)
 - **Behaviour:** takes the cannon record at `player+0x6E`, converts its grid
   position to pixels (`x8`), takes the direction to the target at
@@ -908,11 +929,12 @@ screen_y = (y - height) >> 6
   passes.
 
 ### Moving units (ships) - `0xAF72`
+
 - **Port:** `romlab/compare_ship.py` (`step`, `sprite_pos`)
 - **Seven records of `0x12` bytes at `0x3E1BC6`.** A record is active while its
   sprite pointer at +4 is non-zero. Each step:
 
-```
+```text
 x += vx ; y += vy      positions in 1/32 units - shots use 1/64
 lifetime -= 1          at zero the unit is retired via 0xB53A
 sprite_x = x >> 5 ; sprite_y = y >> 5
@@ -920,6 +942,7 @@ sprite_x = x >> 5 ; sprite_y = y >> 5
 
   The routine returns non-zero while any unit is still moving, which is how the
   caller knows the wave has not finished.
+
 - Layout: lifetime at +8, x at +0xA, y at +0xC, vx at +0xE, vy at +0x10, sprite
   at +4. It also ORs `0x20` into the sprite's flag word each step.
 - **Evidence:** `romlab/shipcap.lua` sampled every active unit every frame -
@@ -930,12 +953,13 @@ sprite_x = x >> 5 ; sprite_y = y >> 5
   position fields - the same method that located the projectile physics.
 
 ### Phase dispatcher - `0xEE44`
+
 - **Port:** `romlab/compare_dispatch.py` (`dispatch`)
 - **This is what "phase control" actually is.** There is no state machine
   switching on a phase number. There is a queue of **periodic timers**, and the
   dispatcher runs it once per pass:
 
-```
+```text
 for each of (count + 1) records:
     record.countdown -= 1
     if countdown > 0:                     skip - not due yet
@@ -957,6 +981,7 @@ for each of (count + 1) records:
   one keeps the decremented value.
 
 ### Multiplayer - three players throughout
+
 - **Port:** the existing ports, exercised per player; `romlab/verify23.lua`
 - Rampart is **three-player everywhere in the data model**, not one player with
   bolt-ons. The player structs are an array at `0x3E1968` with stride `0x7E`,
@@ -974,6 +999,7 @@ for each of (count + 1) records:
   `0x80` and `0xC0`.
 
 ### Damage script selection - `0x8598`
+
 - **Port:** `romlab/compare_blast.py` (`select`)
 - **Blast patterns are a list of sub-lists.** A player's script comes from the
   level descriptor at `0x3E0DCA`, offset `0x22 + player[3]*4`. The routine then
@@ -992,6 +1018,7 @@ for each of (count + 1) records:
   which is exactly what happened on the first attempt.
 
 ### Piece selection wrapper - `0x5948`
+
 - **Evidence:** `romlab/verify26.lua`
 - **Bag kind comes from the player's own state**, not from a seat number: word0
   bit `0x4000` selects kind 2, otherwise byte `+0x14` nonzero *or* byte `+0x1F`
@@ -1010,6 +1037,7 @@ for each of (count + 1) records:
   weaker than a clean bag.
 
 ### Enclosure test - `0xBC2`
+
 - **Port:** `romlab/compare_enclose.py` (`enclosed`)
 - **Signature:** `enclosed(long cell_ptr @+8, long direction @+0xC) -> long`
 - **It is not a flood fill.** The routine follows the wall like a maze runner
@@ -1246,7 +1274,6 @@ ad-hoc memory probing had mistaken for scoring. Use it before probing.
   framebuffer (~8% of bytes differ): several other routines draw into it too -
   `0x125C4`, `0x11E44`, `0x12350`, `0x1E7EE`, `0x122AE`, `0x1E79A`, `0x12010`,
   `0x18EC4`, `0x2320`-`0x232C`. Whole-screen reproduction needs those ported.
-
 
 - **Stateful routines do not need their layout mapped first.** Snapshot the
   state before the call, snapshot after, and require the port to reproduce the

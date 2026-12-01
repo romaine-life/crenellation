@@ -159,6 +159,6 @@ describe('where each divergence starts', () => {
     report.sort((x, y) => (x.firstBad - x.lastOk) - (y.firstBad - y.lastOk));
     // eslint-disable-next-line no-console
     console.log(`bracketed ${report.length} divergences`);
-    writeFileSync(join(here, 'localise.json'), JSON.stringify(report, null, 1));
+    writeFileSync(join(here, 'localise.json'), JSON.stringify(report, null, 1) + '\n');
   }, 0);
 });

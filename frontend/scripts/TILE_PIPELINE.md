@@ -26,12 +26,14 @@ Tile geometry: 96×180 canvas; top diamond apex (48,41) · right (96,68) · fron
 
 1. **Generate** a flat top-down surface pool with the PixelLab MCP. One `create_tiles_pro`
    call per family returns ~16 variations. Params that produce a flat, projectable material:
-   ```
+
+   ```text
    tile_type=square_topdown, tile_view=top-down, tile_view_angle=90,
    tile_depth_ratio=0, tile_size=64, outline_mode=segmentation
    description: "Flat top-down seamless <X> ground material, viewed straight from
      directly above, no outline border, tileable. 1). … 2). … 3). … 4). …"
    ```
+
    Download the `storage_urls` from `get_tiles_pro` into
    `docs/art/pixellab-runs/surfaces/<fam>/tile_<i>.png`.
 
@@ -40,9 +42,11 @@ Tile geometry: 96×180 canvas; top diamond apex (48,41) · right (96,68) · fron
    pick from; review them applied to the edge at `/surface-lab` (Tiles view).
 
 3. **Build** — put the chosen pool indices in `CURATION_MAP` and run:
-   ```
+
+   ```sh
    python scripts/build-surface-tiles.py
    ```
+
    This projects → composites onto the edge → palette-ties the sides → writes the production
    set. It's deterministic: re-running reproduces the tiles byte-for-byte.
 

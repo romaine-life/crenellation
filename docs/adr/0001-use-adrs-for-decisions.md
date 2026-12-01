@@ -51,6 +51,6 @@ contracts are back-filled as they're touched.
 
 ## More Information
 
-- MADR: https://adr.github.io/madr/
-- Original ADRs (Nygard): https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+- MADR: <https://adr.github.io/madr/>
+- Original ADRs (Nygard): <https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions>
 - Consolidated current-state contracts: [`../ui-art-direction.md`](../ui-art-direction.md), [`../ui-kit-standard.md`](../ui-kit-standard.md)

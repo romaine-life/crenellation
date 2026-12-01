@@ -75,8 +75,8 @@ This member satisfies ADR-0036's three requirements:
    — click to retry").
 2. **Kit frame** — the `mode-button` 9-slice (ADR-0002/0032), with the `-active` frame
    marking "playing" and the icon dimming when muted/silent; matched in size to the gear.
-3. **Unambiguous action** — a single toggle over the soundtrack; the music glyph + tooltip
-   + the near-universal mute convention carry the meaning (the same position-and-convention
+3. **Unambiguous action** — a single toggle over the soundtrack; the music glyph + tooltip +
+   the near-universal mute convention carry the meaning (the same position-and-convention
    argument ADR-0036 made for the gear).
 
 Scope note: this control governs the **background music** specifically (the existing

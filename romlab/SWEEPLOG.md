@@ -15,7 +15,7 @@ Found, fed back, and converged — the map went 778 → 885 routines:
   queue) via the lifter-reference harvest
 - the crash screen behind the halt stub; stop-successor entries generally
   (six stops ROM-wide)
-- six dead-code islands judged by reading (reviewed_entries.json)
+- six dead-code islands judged by reading (reviewed-entries.json)
 - extents clipped at noreturn calls and at undecodable words - seven
   routines were silently unliftable from data in their extents; the
   branching lifter now lifts 100%
@@ -101,7 +101,7 @@ the map. Port side: all six patterns to their full budgets, zero missing.
 Static: staticentries 0 uncovered, census clean.
 Found: nothing. **DRY 3.**
 
-# Discovery went dry on 2026-07-29, at 907 routines.
+## Discovery went dry on 2026-07-29, at 907 routines
 
 Three consecutive full sweeps found nothing, by both instruments the goal
 names: no PC outside funcs in MAME, zero missing entries in the port. What

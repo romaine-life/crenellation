@@ -12,7 +12,7 @@ flow, and a call where the ROM had a `jsr`. Only the second can be edited.
 ## The pipeline
 
 | | |
-|---|---|
+| --- | --- |
 | `cfg.py` | basic blocks, edges, reducibility |
 | `idents.py` | a routine's purpose becomes its identifier |
 | `blocks.py` | the lifter: registers become locals, the graph becomes `if`/`for` |
@@ -191,11 +191,11 @@ something distinguishes them.
 
 **The evidence pass can be confidently wrong.** 0x9080 was named `creditCompare`
 and drains a ring buffer with nothing to do with credits. The exception stubs in
-`manual_names.json` were shifted a whole vector, because the table starts with
+`manual-names.json` were shifted a whole vector, because the table starts with
 BAD INT rather than bus error — each stub prints its own name inline after the
 `jsr`, which is what settled it. Read the routine.
 
-Two name files exist: `manual_names.json` feeds `gen_doc.py` and `name_all.py`;
+Two name files exist: `manual-names.json` feeds `gen_doc.py` and `name_all.py`;
 `names.curated.json` feeds `idents.py`. They overlap and are not automatically
 reconciled.
 

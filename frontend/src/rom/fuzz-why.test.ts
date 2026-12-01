@@ -125,10 +125,10 @@ for (const entry of entries) {
 const rows = [...causes.entries()].sort((x, y) => y[1].size - x[1].size);
 writeFileSync(join(here, 'fuzz-devices.json'), JSON.stringify(
   [...devices.entries()].sort((a, b) => b[1] - a[1])
-    .map(([d, n]) => ({ device: '0x' + d.toString(16), accesses: n })), null, 1));
+    .map(([d, n]) => ({ device: '0x' + d.toString(16), accesses: n })), null, 1) + '\n');
 writeFileSync(join(here, 'fuzz-why.json'), JSON.stringify(
   rows.map(([cause, set]) => ({ cause, routines: set.size, sample: detail.get(cause) ?? '',
-    entries: [...set].slice(0, 10).map((e) => '0x' + e.toString(16)) })), null, 1));
+    entries: [...set].slice(0, 10).map((e) => '0x' + e.toString(16)) })), null, 1) + '\n');
 for (const [cause, set] of rows) {
   console.log(`${String(set.size).padStart(4)} routines  ${cause.padEnd(22)} ${detail.get(cause) ?? ''}`);
 }

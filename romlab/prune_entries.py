@@ -41,7 +41,7 @@ AREG = re.compile(r"setReg\('a[0-6]',\s*0x([0-9a-fA-F]{4,6})\)")
 # the lifter materialises an address constant as a bare local assignment -
 # `a6 = (0x137a0) >>> 0` is the lea (pc),a6 continuation, but the same shape
 # also takes a table base for reading (`src = (0x1996a) >>> 0`), so this
-# tier keeps by default and defers to reviewed_entries.json where the use
+# tier keeps by default and defers to reviewed-entries.json where the use
 # has been read and judged
 BARE = re.compile(r"= \(0x([0-9a-fA-F]{4,6})\) >>> 0")
 
@@ -106,7 +106,7 @@ def fresh_jump_targets():
 jt = fresh_jump_targets()
 always = jt | runtime | missing | ptrs | image_ptrs
 
-reviewed_path = HERE / "reviewed_entries.json"
+reviewed_path = HERE / "reviewed-entries.json"
 reviewed = json.loads(reviewed_path.read_text()) if reviewed_path.exists() else {}
 judged_data = {int(k, 16) for k, v in reviewed.items()
                if v.get("verdict") == "data"}

@@ -38,7 +38,7 @@ connected — by editing the TypeScript, not by patching the ROM.
 ## Layout
 
 | | |
-|---|---|
+| --- | --- |
 | `frontend/src/rom/` | the machine, both translations, the harnesses |
 | `romlab/` | Python that produced them, and the analysis |
 | `frontend/src/ui/` | the site around the game |

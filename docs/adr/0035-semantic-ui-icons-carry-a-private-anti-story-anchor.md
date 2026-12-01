@@ -62,7 +62,7 @@ Three rules:
 ### The anchor table
 
 | Icon | Object (subject) | Private anchor | Reading (for us, never shown) |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `sign-out` | a humble carved/planked medieval **door, slightly ajar, in worn gray stone with a dished threshold stone** at its foot — warm wood + cool stone, low-fi | **Dissolution of the Monasteries** — "Stone After Prayer" (`docs/lore/historical-anchors/dissolution-of-the-monasteries.md`) | A stripped cloister door that **outlives the institution that built it** — "religion as matter", the threshold worn by repeated passage. Signing out is crossing a worn threshold that *remains while the people don't*: you leave the board the way the village still passes the emptied abbey — ordinarily, through a door that endures. *Life continuing around the residue.* |
 
 New semantic icons extend this table with their own one-line anchor; they do not

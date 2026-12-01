@@ -1,0 +1,6 @@
+# io-track.bin is the I/O track romlab/capintegrate.py copies out of a MAME
+# capture session: machine-written binary, never edited by hand. It holds no
+# NUL byte (eight 0xFF today), so both Git and the shared file-convention
+# check would read it as text: `binary` stops a CRLF checkout from rewriting
+# its bytes, and `linguist-generated` leaves it out of the text checks.
+frontend/src/rom/io-track.bin binary linguist-generated

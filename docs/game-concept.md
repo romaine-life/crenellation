@@ -91,7 +91,7 @@ A board is defined by which dials it turns away from standard chess. The canonic
 levers:
 
 | Lever | Examples |
-|---|---|
+| --- | --- |
 | **Board size & shape** | smaller grids, non-rectangular boards, holes |
 | **Modified piece moves** | a pawn that moves three; a knight with a longer leap |
 | **Custom / "Frankenstein" pieces** | pieces with incomplete or hybrid movesets; a "tortured/cursed bishop" with unusual movement or effects |

@@ -24,5 +24,5 @@ rom = bytearray(main)
 rom[0:len(up)] = up
 (OUT / 'rom.bin').write_bytes(bytes(rom))
 print('rom.bin bytes:', len(rom))
-(OUT / 'fixtures.json').write_text(json.dumps(fix))
+(OUT / 'fixtures.json').write_text(json.dumps(fix) + '\n')
 print('rng rows:', len(rows))

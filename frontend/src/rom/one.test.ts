@@ -132,7 +132,7 @@ describe('one routine, one stopping point', () => {
       out.push(`value at 0x3E1960 after the call: 0x${m.load(0x3e1960, 32).toString(16)}`);
       break;
     }
-    writeFileSync(join(here, 'one.txt'), out.join('\n'));
+    writeFileSync(join(here, 'one.txt'), out.join('\n') + '\n');
     // 120,000 was not enough and made the whole suite intermittently red. This
     // test runs in 53 seconds on its own and takes more than twice that when
     // the suite's other workers are competing for the machine, so it crossed

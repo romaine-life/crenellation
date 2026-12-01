@@ -36,7 +36,7 @@ def covered(t):
 # targets inside a range that has been read and judged data are the lifter's
 # dead fall-throughs past a noreturn call, not code - the exception stubs'
 # message text is the case that produced the rule
-reviewed_path = HERE / "reviewed_entries.json"
+reviewed_path = HERE / "reviewed-entries.json"
 reviewed = json.loads(reviewed_path.read_text()) if reviewed_path.exists() else {}
 judged = [(int(r["lo"], 16), int(r["hi"], 16))
           for r in reviewed.get("ranges", []) if r.get("verdict") == "data"]

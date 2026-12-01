@@ -13,6 +13,8 @@ for v in 0 1 2 3 4 5 6 9 12 16 20 24 32 48; do
   mkdir -p "out/final/val$v"
   rm -f "out/final/val$v"/*.bin
   cp out/poke/*.bin "out/final/val$v/" 2>/dev/null
-  echo "value $v: $(ls out/final/val$v/bitmap-*.bin 2>/dev/null | wc -l) captures" >> out/final/sweep.txt
+  set -- "out/final/val$v"/bitmap-*.bin
+  [ -e "$1" ] || set --
+  echo "value $v: $# captures" >> out/final/sweep.txt
 done
 echo DONE >> out/final/sweep.txt

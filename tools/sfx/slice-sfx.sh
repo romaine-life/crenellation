@@ -39,7 +39,7 @@ declare -A SRC=(
 )
 
 peak_of() {
-  ffmpeg -hide_banner -nostats -i "$1" -af volumedetect -f null - 2>&1 \
+  ffmpeg -nostdin -hide_banner -nostats -i "$1" -af volumedetect -f null - 2>&1 \
     | sed -n 's/.*max_volume: \(-\?[0-9.]*\) dB.*/\1/p' | head -1
 }
 
@@ -74,7 +74,7 @@ slice_one() {
     awk -v l="$len" -v m="$MIN_SEG" 'BEGIN{exit !(l+0 >= m+0)}' || continue
 
     local raw="$TMP/${key}_${i}.wav"
-    ffmpeg -hide_banner -loglevel error -y -ss "$a" -to "$b" -i "$src" -ac 1 -ar 44100 "$raw"
+    ffmpeg -nostdin -hide_banner -loglevel error -y -ss "$a" -to "$b" -i "$src" -ac 1 -ar 44100 "$raw"
 
     local rp; rp="$(peak_of "$raw")"; [ -z "$rp" ] && rp="0"
     if awk -v p="$rp" -v d="$DROP_PEAK" 'BEGIN{exit !(p+0 < d+0)}'; then
@@ -87,7 +87,7 @@ slice_one() {
 
     local outv="$outdir/v${i}.mp3" fadest
     fadest="$(awk -v l="$len" 'BEGIN{printf "%.3f", (l>0.05)?l-0.03:0}')"
-    ffmpeg -hide_banner -loglevel error -y -i "$raw" \
+    ffmpeg -nostdin -hide_banner -loglevel error -y -i "$raw" \
       -af "volume=${filegain}dB,afade=t=in:st=0:d=0.004,afade=t=out:st=${fadest}:d=0.03" \
       -c:a libmp3lame -q:a 3 "$outv"
     variants+=("v${i}.mp3")

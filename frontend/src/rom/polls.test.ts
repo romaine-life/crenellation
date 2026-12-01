@@ -348,7 +348,7 @@ describe('poll points', () => {
       }
     }
     const report = lines.join('\n');
-    writeFileSync(join(here, 'frames.txt'), report);
+    writeFileSync(join(here, 'frames.txt'), report + '\n');
     // eslint-disable-next-line no-console
     console.log(report);
     // Ratcheted, not exact, and this is the one place in the equivalence suite
@@ -422,7 +422,7 @@ describe('poll points', () => {
             + `/0x${(B.regs[w][k] >>> 0).toString(16)}`).join(' '));
     }
     const report = lines.join('\n');
-    writeFileSync(join(here, 'pollframe.txt'), report);
+    writeFileSync(join(here, 'pollframe.txt'), report + '\n');
     // eslint-disable-next-line no-console
     console.log(report);
     expect(lim).toBeGreaterThan(0);
@@ -461,7 +461,7 @@ describe('poll points', () => {
       }
     }
     const report = lines.join('\n');
-    writeFileSync(join(here, 'crossings.txt'), report);
+    writeFileSync(join(here, 'crossings.txt'), report + '\n');
     // eslint-disable-next-line no-console
     console.log(report);
     expect(lim).toBeGreaterThan(0);
@@ -571,7 +571,7 @@ describe('poll points', () => {
               + `/${B.watched[w][k].toString(16)}`).join(' '));
     }
     const report = lines.join('\n');
-    writeFileSync(join(here, 'polls.txt'), report);
+    writeFileSync(join(here, 'polls.txt'), report + '\n');
     // eslint-disable-next-line no-console
     console.log(report);
     expect(a.length).toBeGreaterThan(0);

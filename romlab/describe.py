@@ -208,12 +208,12 @@ def judged_code():
 
     The census flags runs whose opcode-marker density says prologue but that
     nothing lifted reaches - dead code has no callers by definition, so no
-    reachability instrument can find it. reviewed_entries.json holds each
+    reachability instrument can find it. reviewed-entries.json holds each
     verdict with its evidence; a "code" verdict here becomes an entry, the
     oracle then proves the lift equal to the machine, and the routine is
     carried as verified-against-oracle, unreached-on-silicon.
     """
-    f = HERE / "reviewed_entries.json"
+    f = HERE / "reviewed-entries.json"
     if not f.exists():
         return []
     reviewed = json.loads(f.read_text())
