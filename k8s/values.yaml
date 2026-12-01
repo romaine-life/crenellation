@@ -4,7 +4,7 @@
 image:
   repository: romainecr.azurecr.io/crenellation
   # Quoted so YAML never reinterprets tag or digest-reference characters.
-  tag: "romainecr.azurecr.io/crenellation:v0.1.11@sha256:36f76ce4631caa6a914380c8fc0a1fc9e54aa3e5c230e4447e47fb3e4844b38d"
+  tag: "romainecr.azurecr.io/crenellation:v0.1.12@sha256:692080690415c921bf14e888dfc879b2fe5767138248e9b39881838853f292a0"
   pullPolicy: IfNotPresent
 
 name: crenellation
